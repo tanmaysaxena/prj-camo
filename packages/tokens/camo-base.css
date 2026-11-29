@@ -633,6 +633,30 @@
   }
 }
 
+/* Sheet close pill. The floating pill that dismisses a sheet, whatever word it
+   carries: a high-emphasis inverted pill that stays slim, so the sheet keeps
+   the room. Pair it with a ds-* text style. The ::before is the touch area: it
+   grows the tap target to 44px above and below without taking layout height,
+   and does nothing once the pill itself is that tall. In `@layer components`,
+   so a caller's plain utility still wins on the one property it names. */
+@layer components {
+  .ds-sheet-close {
+    position: relative;
+    padding: 0.25rem 1.5rem;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-surface-pill-light);
+    color: var(--color-content-primary-inv);
+  }
+  .ds-sheet-close::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: min(0px, calc((100% - 2.75rem) / 2));
+    bottom: min(0px, calc((100% - 2.75rem) / 2));
+  }
+}
+
 /* Light-sweep capability: a light band a script moves left to right across
    whatever `.light-sweep-host` it is dropped into. The host supplies the
    positioning context and clips the band to its own shape; `.light-sweep`
