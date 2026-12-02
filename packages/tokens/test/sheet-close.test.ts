@@ -27,6 +27,10 @@ describe("sheet close pill", () => {
     expect(block).not.toMatch(/#[0-9a-fA-F]{3,8}\b/);
   });
 
+  it("pads the pill 1rem on the left and right and 0.25rem above and below", () => {
+    expect(block).toMatch(/\.ds-sheet-close\s*\{[^}]*padding:\s*0\.25rem 1rem;/);
+  });
+
   it("grows the tap target to 44px without taking layout height", () => {
     expect(block).toMatch(/\.ds-sheet-close::before\s*\{[^}]*position:\s*absolute/);
     expect(block).toMatch(/2\.75rem/);

@@ -511,6 +511,21 @@
       "kind": "length",
       "value": "2px"
     },
+    "sheet.inset": {
+      "css": "--sheet-inset",
+      "kind": "length",
+      "value": "1.25rem"
+    },
+    "sheet.max_height": {
+      "css": "--sheet-max-height",
+      "kind": "length",
+      "value": "80dvh"
+    },
+    "sheet.max_height_tall": {
+      "css": "--sheet-max-height-tall",
+      "kind": "length",
+      "value": "90dvh"
+    },
     "z_index.base": {
       "css": "--z-index-base",
       "kind": "number",
