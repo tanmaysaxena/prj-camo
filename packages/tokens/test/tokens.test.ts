@@ -102,7 +102,7 @@ describe("camo.tokens.json shape", () => {
   it("gives duration, length and number tokens a parseable value", () => {
     for (const [key, t] of entries) {
       if (t.kind === "duration") expect(t.value, key).toMatch(/^\d+(\.\d+)?m?s$/);
-      if (t.kind === "length") expect(t.value, key).toMatch(/^-?\d+(\.\d+)?(px|rem|em)$/);
+      if (t.kind === "length") expect(t.value, key).toMatch(/^-?\d+(\.\d+)?(px|rem|em|dvh)$/);
       if (t.kind === "number") expect(t.value, key).toMatch(/^-?\d+(\.\d+)?$/);
     }
   });

@@ -25,7 +25,7 @@ Licensed under [Apache-2.0](LICENSE). Status: **pre-release (0.2.1)**. Both pack
 
 `camo-base.css` also carries the generic classes built on the tokens: the `ds-*` typography classes (`ds-display-hero`,
 `ds-body-md`, `ds-cap-label`, ...), glass and paper surfaces (`.surface-glass`, `.control-glass`, `.surface-raised`,
-`.surface-nested`, `.card-fx`), scrims, form and component groups, the light sweep, the skeleton shimmer, tables (`.ds-table`, `.ds-table-scroll`, `.ds-table-label-first`) and the sheet close pill (`.ds-sheet-close`). It contains
+`.surface-nested`, `.card-fx`), scrims, form and component groups, the light sweep, the skeleton shimmer, tables (`.ds-table`, `.ds-table-scroll`, `.ds-table-label-first`) and sheets (`.ds-sheet-close`, a slim pill with 1rem side padding; `.ds-sheet-inset`, the shared 1.25rem content inset; `.ds-sheet-auto` and `.ds-sheet-auto-tall`, content height up to 80dvh or 90dvh). It contains
 no fonts: font roles are plain system stacks that a project points at its own families.
 
 ## Install

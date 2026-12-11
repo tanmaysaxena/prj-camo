@@ -205,6 +205,12 @@
   --group-gap-component: 0px;
   --group-gap-form: 2px;
 
+  /* Sheet geometry: the side inset of a sheet's content, and the two maxima a
+     sheet may grow to (regular and tall), as shares of the screen height. */
+  --sheet-inset: 1.25rem;
+  --sheet-max-height: 80dvh;
+  --sheet-max-height-tall: 90dvh;
+
   /* Z-index ladder (Tailwind v4's --z-index-* theme namespace). */
   --z-index-base: 0;
   --z-index-raised: 10;
@@ -642,7 +648,7 @@
 @layer components {
   .ds-sheet-close {
     position: relative;
-    padding: 0.25rem 1.5rem;
+    padding: 0.25rem 1rem;
     border-radius: var(--radius-pill);
     background-color: var(--color-surface-pill-light);
     color: var(--color-content-primary-inv);
@@ -654,6 +660,30 @@
     right: 0;
     top: min(0px, calc((100% - 2.75rem) / 2));
     bottom: min(0px, calc((100% - 2.75rem) / 2));
+  }
+}
+
+/* Sheet content inset and automatic height. `ds-sheet-inset` puts the one shared
+   side inset on a sheet's content. `ds-sheet-auto` lets the sheet card take its
+   height from its content, up to the regular maximum; `ds-sheet-auto-tall` is
+   the same with the tall maximum. Both stop at their maximum and set
+   `min-height: 0`, so a flex column inside can scroll its own overflow instead
+   of pushing the card past the screen. In `@layer components`, so a caller's
+   plain utility still wins on the one property it names. */
+@layer components {
+  .ds-sheet-inset {
+    padding-inline: var(--sheet-inset);
+  }
+  .ds-sheet-auto,
+  .ds-sheet-auto-tall {
+    height: auto;
+    min-height: 0;
+  }
+  .ds-sheet-auto {
+    max-height: var(--sheet-max-height);
+  }
+  .ds-sheet-auto-tall {
+    max-height: var(--sheet-max-height-tall);
   }
 }
 
