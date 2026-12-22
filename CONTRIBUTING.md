@@ -33,12 +33,9 @@ issue before starting on one so the design can be agreed first.
 
 ## Releasing
 
-Publishing is done by `.github/workflows/publish.yml` when a version tag is pushed; do not `npm publish` from a laptop
-(`provenance` only works from GitHub Actions).
+Bump `version` in `packages/tokens/package.json` and `packages/cli/package.json` (and the cli's `@prjx/camo-tokens`
+dependency) to the same number, run `npm install --package-lock-only`, and merge to `main`.
+`.github/workflows/release.yml` then builds the package and tags `vX.Y.Z`.
 
-1. Bump `version` in `packages/tokens/package.json` and `packages/cli/package.json`, and the cli's exact
-   `@prjx/camo-tokens` dependency to the same number. Run `npm install --package-lock-only`. Merge to `main`.
-2. `git tag vX.Y.Z && git push origin vX.Y.Z`. The workflow refuses to publish if the tag and the package versions disagree.
-3. One-time setup: a repository secret `NPM_TOKEN` (an npm token that can publish to the `@prjx` scope).
-
-A published version cannot be overwritten; fix forward with the next patch number.
+Projects merge minor and patch releases automatically, so anything that can break a project is a **major** release.
+A released tag is never moved; fix forward with the next number.

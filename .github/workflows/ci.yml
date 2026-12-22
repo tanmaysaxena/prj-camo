@@ -16,3 +16,8 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build -w @prjx/camo-cli
+      - name: Release package builds and its camo command runs
+        run: |
+          node scripts/build-release.mjs "$RUNNER_TEMP/release"
+          echo '{"schemaVersion":1,"camoVersion":"1.0.0"}' > "$RUNNER_TEMP/camo.config.json"
+          node "$RUNNER_TEMP/release/bin/camo.mjs" validate --config "$RUNNER_TEMP/camo.config.json"

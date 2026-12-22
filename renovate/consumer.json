@@ -1,0 +1,21 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Keeps a project on the newest Camo release. Updates Camo only, nothing else.",
+  "enabledManagers": ["npm"],
+  "dependencyDashboard": { "enabled": false },
+  "packageRules": [
+    { "matchPackageNames": ["*"], "enabled": false },
+    {
+      "matchDepNames": ["@prjx/camo-tokens"],
+      "enabled": true,
+      "minimumReleaseAge": null
+    },
+    {
+      "matchDepNames": ["@prjx/camo-tokens"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "automerge": true,
+      "automergeType": "pr",
+      "platformAutomerge": false
+    }
+  ]
+}

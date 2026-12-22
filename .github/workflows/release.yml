@@ -1,0 +1,59 @@
+name: release
+
+# Releases Camo from git: when main carries a version that has no tag yet, builds the single installable package and
+# tags it vX.Y.Z on a build-only commit. Projects install  github:tanmaysaxena/prj-camo#vX.Y.Z
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: release
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Find the version
+        id: v
+        run: |
+          v=$(node -p "require('./packages/tokens/package.json').version")
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+          if git ls-remote --exit-code --tags origin "refs/tags/v$v" >/dev/null; then
+            echo "v$v already released"
+          else
+            echo "new=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Test and build
+        if: steps.v.outputs.new
+        run: |
+          npm ci
+          npm run typecheck
+          npm test
+          npm run build -w @prjx/camo-cli
+          node scripts/build-release.mjs "$RUNNER_TEMP/release"
+      - name: Tag and publish
+        if: steps.v.outputs.new
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: v${{ steps.v.outputs.version }}
+        run: |
+          out="$RUNNER_TEMP/release"
+          git -C "$out" init -q
+          git -C "$out" config user.name "Tanmay Saxena"
+          git -C "$out" config user.email "tttsaxena07@gmail.com"
+          git -C "$out" add -A
+          git -C "$out" commit -qm "release $TAG (built from $GITHUB_SHA)"
+          git fetch -q "$out" HEAD
+          git tag "$TAG" FETCH_HEAD
+          git push -q origin "$TAG"
+          gh release create "$TAG" --verify-tag --title "$TAG" \
+            --notes "Built from $GITHUB_SHA. Install: github:$GITHUB_REPOSITORY#$TAG"

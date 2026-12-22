@@ -13,15 +13,14 @@ and one small file, `camo.config.json`, where the project says how it differs. E
 - **A drift guard.** `camo check style` scans your app's source for hard-coded colors, arbitrary font sizes, raw
   form elements and unknown variables, with a baseline that can only shrink.
 
-Licensed under [Apache-2.0](LICENSE). Status: **pre-release (0.2.1)**. Both packages are on npm under the
-`@prjx` scope; see [Install](#install).
+Licensed under [Apache-2.0](LICENSE). Released from this repository: see [Releases](https://github.com/tanmaysaxena/prj-camo/releases).
 
 ## What is in the box
 
 | Package | What it is |
 | --- | --- |
 | `@prjx/camo-tokens` | `camo.tokens.json` (the token vocabulary and contrast pairs), `camo-base.css` (the tokens as a Tailwind v4 `@theme static` block plus generic classes), the JSON schemas for `camo.config.json` and `camo.check.json`, and the paper-grain texture tile. |
-| `@prjx/camo-cli` | The `camo` command: `compile`, `validate` and `check style`. Needs Node 22 or newer. |
+| `camo` command (source in `packages/cli`) | `compile`, `validate` and `check style`. Needs Node 22 or newer. |
 
 `camo-base.css` also carries the generic classes built on the tokens: the `ds-*` typography classes (`ds-display-hero`,
 `ds-body-md`, `ds-cap-label`, ...), glass and paper surfaces (`.surface-glass`, `.control-glass`, `.surface-raised`,
@@ -30,14 +29,26 @@ no fonts: font roles are plain system stacks that a project points at its own fa
 
 ## Install
 
+One package, taken from a release tag of this repository (it is not on npm):
+
 ```
-npm install @prjx/camo-tokens
-npm install --save-dev @prjx/camo-cli
+pnpm add "github:tanmaysaxena/prj-camo#v1.0.0"
+npm install "github:tanmaysaxena/prj-camo#v1.0.0"
 ```
 
-The CLI installs a `camo` command. In a project that has it installed, `npx camo ...` runs that local copy. Outside a
-project, run it as `npx @prjx/camo-cli ...`: a different, unrelated package called `camo` exists on npm, and a bare
-`npx camo` in a fresh folder would fetch that one.
+It installs as `@prjx/camo-tokens` and includes the `camo` command (`npx camo ...` inside the project; Node 22 or
+newer). Outside a project, do not run a bare `npx camo`: a different, unrelated npm package has that name.
+
+### Staying up to date
+
+Add `renovate.json` to the project and install the [Renovate app](https://github.com/apps/renovate) on its repository:
+
+```json
+{ "extends": ["github>tanmaysaxena/prj-camo//renovate/consumer"] }
+```
+
+Renovate then opens a pull request for each new Camo release. Minor and patch releases merge by themselves once the
+project's checks pass; major releases wait for you.
 
 Your project needs Tailwind CSS v4 (`tailwindcss` 4.x) already set up.
 
