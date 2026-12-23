@@ -24,7 +24,7 @@ Licensed under [Apache-2.0](LICENSE). Released from this repository: see [Releas
 
 `camo-base.css` also carries the generic classes built on the tokens: the `ds-*` typography classes (`ds-display-hero`,
 `ds-body-md`, `ds-cap-label`, ...), glass and paper surfaces (`.surface-glass`, `.control-glass`, `.surface-raised`,
-`.surface-nested`, `.card-fx`), scrims, form and component groups, the light sweep, the skeleton shimmer, tables (`.ds-table`, `.ds-table-scroll`, `.ds-table-label-first`) and sheets (`.ds-sheet-close`, a slim pill with 1rem side padding; `.ds-sheet-inset`, the shared 1.25rem content inset; `.ds-sheet-auto` and `.ds-sheet-auto-tall`, content height up to 80dvh or 90dvh). It contains
+`.surface-nested`, `.card-fx`), scrims, form and component groups, the light sweep, the skeleton shimmer, toggle buttons (`.ds-toggle`: the chosen one gets a white outline and text, no fill), tables (`.ds-table`, `.ds-table-scroll`, `.ds-table-label-first`) and sheets (`.ds-sheet-close`, a slim pill with 1rem side padding; `.ds-sheet-inset`, the shared 1.25rem content inset; `.ds-sheet-auto` and `.ds-sheet-auto-tall`, content height up to 80dvh or 90dvh). It contains
 no fonts: font roles are plain system stacks that a project points at its own families.
 
 ## Install
@@ -32,8 +32,8 @@ no fonts: font roles are plain system stacks that a project points at its own fa
 One package, taken from a release tag of this repository (it is not on npm):
 
 ```
-pnpm add "github:tanmaysaxena/prj-camo#v1.0.0"
-npm install "github:tanmaysaxena/prj-camo#v1.0.0"
+pnpm add "github:tanmaysaxena/prj-camo#v1.1.0"
+npm install "github:tanmaysaxena/prj-camo#v1.1.0"
 ```
 
 It installs as `@prjx/camo-tokens` and includes the `camo` command (`npx camo ...` inside the project; Node 22 or
