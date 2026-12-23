@@ -759,3 +759,23 @@
     font-size: var(--text-field) !important;
   }
 }
+
+/* Toggle buttons: a view switch, a filter, a tab, one of a set. The chosen one is marked by an outline and text in
+   the primary content color, with no fill. The state is read from the element itself (aria-pressed or
+   aria-selected), so what is seen and what is announced cannot differ. The border is always there, transparent
+   until chosen, so nothing moves on selection. Set the shape at the call site. */
+@layer components {
+  .ds-toggle {
+    border: 1px solid transparent;
+    color: var(--color-content-secondary);
+  }
+  .ds-toggle:hover {
+    color: var(--color-content-primary);
+    background-color: var(--elevation-glass-nested);
+  }
+  .ds-toggle[aria-pressed="true"],
+  .ds-toggle[aria-selected="true"] {
+    border-color: var(--color-content-primary);
+    color: var(--color-content-primary);
+  }
+}
