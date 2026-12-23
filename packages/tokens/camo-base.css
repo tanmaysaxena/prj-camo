@@ -133,6 +133,8 @@
 
   /* Blur of .surface-glass. Sheet backgrounds must blur by at least 6px. */
   --blur-glass: 6px;
+  /* Behind a sheet or a dialog. */
+  --blur-scrim: 8px;
   --blur-hero-glow: 160px;
 
   /* Translucent white-on-black elevation overlays (the "paper" mechanic).
@@ -397,7 +399,7 @@
 /* A bottom sheet's full-screen dimming scrim. */
 .scrim-modal {
   background-image: var(--gradient-scrim-modal);
-  backdrop-filter: blur(var(--blur-sm));
+  backdrop-filter: blur(var(--blur-scrim));
 }
 
 /* The under-blur strip beneath a floating bottom bar. */
@@ -777,5 +779,14 @@
   .ds-toggle[aria-selected="true"] {
     border-color: var(--color-content-primary);
     color: var(--color-content-primary);
+  }
+}
+
+/* The scrim behind every native dialog, sheets built on one included: the same blur as .scrim-modal, so nothing has
+   to be said at the call site. */
+@layer components {
+  dialog::backdrop {
+    background-color: var(--color-surface-glass);
+    backdrop-filter: blur(var(--blur-scrim));
   }
 }
