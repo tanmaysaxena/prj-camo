@@ -139,12 +139,17 @@
     "color.toggle.track_error": {
       "css": "--color-toggle-track-error",
       "kind": "color",
-      "value": "#ff3b3b"
+      "value": "#ff0202"
     },
     "color.toggle.thumb": {
       "css": "--color-toggle-thumb",
       "kind": "color",
       "value": "#fefefe"
+    },
+    "color.toggle.thumb_on": {
+      "css": "--color-toggle-thumb-on",
+      "kind": "color",
+      "value": "#101010"
     },
     "color.focus_ring": {
       "css": "--color-focus-ring",

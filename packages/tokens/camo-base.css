@@ -85,8 +85,10 @@
   /* Toggle switch: flat tri-state tracks and one shared thumb. */
   --color-toggle-track-on: #00bd16;
   --color-toggle-track-off: #202020;
-  --color-toggle-track-error: #ff3b3b;
+  --color-toggle-track-error: #ff0202;
   --color-toggle-thumb: #fefefe;
+  /* The thumb on the green track is dark. */
+  --color-toggle-thumb-on: #101010;
 
   /* Focus ring. Buttons, links and tiles draw it; text fields do not. */
   --color-focus-ring: #39ff14;
@@ -788,5 +790,54 @@
   dialog::backdrop {
     background-color: var(--color-surface-glass);
     backdrop-filter: blur(var(--blur-scrim));
+  }
+}
+
+/* Toggle switch: a button with role="switch". aria-checked says on; aria-invalid="true" is the error state, which sits
+   at the on side in red. */
+@layer components {
+  .ds-switch {
+    position: relative;
+    display: inline-block;
+    flex: none;
+    width: 52px;
+    height: 24px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-toggle-track-off);
+    cursor: pointer;
+  }
+  .ds-switch::after {
+    content: "";
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    width: 24px;
+    height: 14px;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-toggle-thumb);
+    transition: translate 0.2s ease, background-color 0.2s ease;
+  }
+  .ds-switch[aria-checked="true"] {
+    background-color: var(--color-toggle-track-on);
+  }
+  .ds-switch[aria-checked="true"]::after {
+    translate: 18px;
+    background-color: var(--color-toggle-thumb-on);
+  }
+  .ds-switch[aria-invalid="true"] {
+    background-color: var(--color-toggle-track-error);
+  }
+  .ds-switch[aria-invalid="true"]::after {
+    translate: 18px;
+    background-color: var(--color-toggle-thumb);
+  }
+  .ds-switch:disabled {
+    cursor: default;
+    opacity: 0.4;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ds-switch::after { transition: none; }
   }
 }
