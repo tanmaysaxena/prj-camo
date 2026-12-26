@@ -841,3 +841,27 @@
     .ds-switch::after { transition: none; }
   }
 }
+
+/* Status strip: a quiet bar across the top that says something is happening, such as an update. The tone is its
+   category: the accent for good news (the default), caution for something that will interrupt, critical for a
+   failure, neutral for plain information. The words must say the same; colour never says it alone. */
+@layer components {
+  .ds-strip {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 16px;
+    border-bottom: 1px solid var(--color-stroke-subtle);
+    background-color: color-mix(in srgb, var(--color-action-primary) 12%, transparent);
+    color: var(--color-content-primary);
+  }
+  .ds-strip[data-tone="caution"] {
+    background-color: color-mix(in srgb, var(--color-info-warning) 12%, transparent);
+  }
+  .ds-strip[data-tone="critical"] {
+    background-color: color-mix(in srgb, var(--color-info-critical) 12%, transparent);
+  }
+  .ds-strip[data-tone="neutral"] {
+    background-color: color-mix(in srgb, var(--color-content-tertiary) 12%, transparent);
+  }
+}

@@ -32,8 +32,8 @@ no fonts: font roles are plain system stacks that a project points at its own fa
 One package, taken from a release tag of this repository (it is not on npm):
 
 ```
-pnpm add "github:tanmaysaxena/prj-camo#v1.3.0"
-npm install "github:tanmaysaxena/prj-camo#v1.3.0"
+pnpm add "github:tanmaysaxena/prj-camo#v1.4.0"
+npm install "github:tanmaysaxena/prj-camo#v1.4.0"
 ```
 
 It installs as `@prjx/camo-tokens` and includes the `camo` command (`npx camo ...` inside the project; Node 22 or
