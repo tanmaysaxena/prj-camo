@@ -1,0 +1,27 @@
+{
+  "name": "@prjx/camo-tokens",
+  "version": "1.4.0",
+  "type": "module",
+  "description": "Camo design tokens, base CSS, config schemas and the camo command.",
+  "license": "Apache-2.0",
+  "author": "Tanmay Saxena",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tanmaysaxena/prj-camo.git"
+  },
+  "homepage": "https://github.com/tanmaysaxena/prj-camo#readme",
+  "bugs": {
+    "url": "https://github.com/tanmaysaxena/prj-camo/issues"
+  },
+  "exports": {
+    "./camo-base.css": "./camo-base.css",
+    "./camo.tokens.json": "./camo.tokens.json",
+    "./camo.config.schema.json": "./camo.config.schema.json",
+    "./assets/paper-grain.webp": "./assets/paper-grain.webp",
+    "./package.json": "./package.json",
+    "./camo.check.schema.json": "./camo.check.schema.json"
+  },
+  "bin": {
+    "camo": "bin/camo.mjs"
+  }
+}
