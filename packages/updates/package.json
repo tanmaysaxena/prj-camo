@@ -1,0 +1,11 @@
+{
+  "name": "@prjx/camo-updates",
+  "version": "1.4.0",
+  "description": "In-app updates that apply with the app open: the shared words, tones and file handling.",
+  "type": "module",
+  "exports": {
+    "./state": "./src/state.ts",
+    "./live": "./src/live.ts"
+  },
+  "license": "Apache-2.0"
+}
