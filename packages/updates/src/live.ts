@@ -7,7 +7,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { mkdir, readdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve, sep } from 'node:path';
-import { isNewer } from './state.ts';
+import { isNewer } from './state.js';
 
 export interface Live { version: string; shell: string; files: Record<string, string> }
 export const ENGINE = 'dist-desktop/engine.mjs';

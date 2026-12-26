@@ -3,8 +3,8 @@ import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { ENGINE, pick, stage } from "../src/live.ts";
-import { action, says, tone, type UpdateState } from "../src/state.ts";
+import { ENGINE, pick, stage } from "../src/live.js";
+import { action, says, tone, type UpdateState } from "../src/state.js";
 
 const state = (kind: UpdateState["kind"], live?: boolean): UpdateState => ({ kind, version: "2.0.0", live });
 
