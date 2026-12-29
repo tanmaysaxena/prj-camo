@@ -3,7 +3,11 @@
 The standard for every desktop app built on Camo. A change to how updates look or behave is made here first, then
 taken up by each app.
 
-## Two patterns, both required
+## Two patterns, by edition
+
+An app ships in two editions, installed apart: `<Product>-local`, the owner's testing copy, and `<Product>`, the public
+one. **The local edition needs both patterns. The public edition needs only the hard one**: it fetches a newer installer
+itself and installs it on **Install and restart** or when the app closes. Local is tested first.
 
 | | Soft (live) | Hard |
 | --- | --- | --- |
@@ -36,7 +40,9 @@ made for and is ignored by any other shell.
 `@prjx/camo-updates/state` gives the sentence, the tone and the button for each state, so apps do not write their own.
 `@prjx/camo-updates/live` fetches, checks and keeps live versions.
 
-## Testing, both patterns
+## Testing
+Steps 1 and 2 are for the local edition; 3 and 4 for both.
+
 On a packaged throwaway copy with a hidden window:
 1. Publish a soft version while it runs: the strip appears, **Update now** applies it, the process never exits.
 2. Publish one that cannot start: the running version stays, and the next start is clean.
